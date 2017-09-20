@@ -24,7 +24,7 @@ Each field in PuppyFW is an array of its own attributes.
 - [checkbox](#checkbox)
 - [checkbox_list](#checkbox_list)
 - [radio](#radio)
-- select
+- [select]((#select)
 - textarea
 - image
 - images
@@ -108,5 +108,57 @@ array(
 
 ### radio
 List of radio inputs, allow choosing only a single value. It supports attributes like [`checkbox_list`](#checkbox_list), except `default` only accepts a single value.
+
+```php
+array(
+	'id'      => 'radio',
+	'title'   => 'Radio field',
+	'type'    => 'radio',
+	'default' => 2,
+	'options' => array(
+		1 => 'Option 1',
+		2 => 'Option 2',
+		3 => 'Option 3',
+	),
+),
+```
+
+### select
+A select element.
+
+**Attributes:**
+
+- `multiple`: accepts boolean value. Default is false. If true, this field allows choosing multiple value.
+- `default`: accepts a single value if `multiple` is `false`, an array of value if `multiple` is true.
+
+```php
+array(
+	'id'      => 'select',
+	'title'   => 'Select field',
+	'type'    => 'select',
+	'default' => 3,
+	'options' => array(
+		1 => 'Option 1',
+		2 => 'Option 2',
+		3 => 'Option 3',
+		4 => 'Option 4',
+	),
+),
+array(
+	'id'      => 'multiple_select',
+	'title'   => 'Multiple select field',
+	'type'    => 'select',
+	'multiple' => true,
+	'default' => array( 2, 4 ),
+	'options' => array(
+		1 => 'Option 1',
+		2 => 'Option 2',
+		3 => 'Option 3',
+		4 => 'Option 4',
+	),
+),
+```
+
+
 
 *[Working in process]*
