@@ -6,6 +6,6 @@
 
 [[Defining fields]]
 
-[[Field dependencies]]
+[[Field dependency]]
 
 [[Creating new field type]]
