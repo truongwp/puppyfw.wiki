@@ -2,15 +2,15 @@ Welcome to the PuppyFW wiki! This is a options framework for WordPress themes an
 
 The quick way to get started is look at `demo/demo.php` file or read below tutorials.
 
-1. [Installation](https://github.com/truongwp/puppyfw/wiki/Installation)
+1. [[Installation]]
 
-2. [Getting started](https://github.com/truongwp/puppyfw/wiki/Getting-started)
+2. [[Getting started]]
 
-3. [Defining fields](https://github.com/truongwp/puppyfw/wiki/Defining-fields)
+3. [[Defining fields]]
 
-4. [Field dependencies](https://github.com/truongwp/puppyfw/wiki/Field-dependencies)
+4. [[Field dependency]]
 
-5. [Creating new field type](https://github.com/truongwp/puppyfw/wiki/Creating-new-field-type)
+5. [[Creating new field type]]
 
 **Contributors:** [truongwp](https://truongwp.com/)
 
