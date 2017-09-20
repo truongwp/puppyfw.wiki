@@ -9,20 +9,21 @@ Each field in PuppyFW is an array of its own attributes.
 | type       | Field type. See the [list of supported field types](#list-of-supported-field-types) |
 | desc       | Field description |
 | default    | Default value |
-| attrs      | Custom HTML attributes for the `input` element of field if it has |
+| options    | List of choices. Use for fields `checkbox_list`, `radio`, `select` |
+| attrs      | Custom HTML attributes for the `input` element of field (some fields don't support this) |
 | tab        | Tab id which this field is belonged to. See [tab](#tab) field |
 | dependency | Field dependencies definition. See [Field dependencies](#) for more detail |
 
 ## List of supported field types
 
 - [text](#text)
-- email
-- tel
-- url
-- number
-- checkbox
-- checkbox_list
-- radio
+- [email](#text)
+- [tel](#text)
+- [url](#text)
+- [number](#text)
+- [checkbox](#checkbox)
+- [checkbox_list](#checkbox_list)
+- [radio](#radio)
 - select
 - textarea
 - image
@@ -62,5 +63,50 @@ array(
 )
 ```
 
+### checkbox
+A single checkbox input.
+
+**Attributes:**
+
+- `attrs`: will not affect this field.
+- `default`: accepts boolean value.
+
+```php
+array(
+	'id'      => 'checkbox',
+	'title'   => 'Checkbox field',
+	'type'    => 'checkbox',
+	'default' => true,
+)
+```
+
+### checkbox_list
+
+List of checkbox inputs, allow choosing multiple value.
+
+**Attributes:**
+
+- `attrs`: will not affect this field.
+- `default`: accepts array of options value.
+- `inline`: accepts boolean value. Default is `false`, checkbox inputs will be display in each line. If `true`, checkbox inputs will be display in a line.
+
+```php
+array(
+	'id'      => 'checkbox_list',
+	'title'   => 'Checkbox list field',
+	'type'    => 'checkbox_list',
+	'default' => array( 2, 3 ),
+	'inline'  => true,
+	'options' => array(
+		1 => 'Option 1',
+		2 => 'Option 2',
+		3 => 'Option 3',
+		4 => 'Option 4',
+	),
+)
+```
+
+### radio
+List of radio inputs, allow choosing only a single value. It supports attributes like [`checkbox_list`](#checkbox_list), except `default` only accepts a single value.
 
 *[Working in process]*
