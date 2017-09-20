@@ -1,3 +1,5 @@
+## Register options page
+
 To get started, add the code below to your themes or plugins file:
 
 ```php
@@ -32,20 +34,68 @@ add_action( 'puppyfw_init', 'prefix_register_options' );
 
 The above code registers an options page with a text field and a textarea field.
 
-## Parameters
+### Parameters
 
-**page_title:** *(required)* The text to be displayed in the title tags of the page when the menu is selected.
+**page_title:** *(string)* *(required)* The text to be displayed in the title tags of the page when the menu is selected.
 
-**menu_title:** *(required)* The text to be used for the admin menu.
+**menu_title:** *(string)* *(required)* The text to be used for the admin menu.
 
-**parent_slug** *(optional)*  The slug name for the parent menu.
+**parent_slug** *(string)* *(optional)*  The slug name for the parent menu.
 
-**capability:** *(optional)* The capability required for this menu to be displayed to the user. Default is `manage_options`.
+**capability:** *(string)* *(optional)* The capability required for this menu to be displayed to the user. Default is `manage_options`.
 
-**menu_slug:** *(required)* The slug name to refer to this menu.
+**menu_slug:** *(string)* *(required)* The slug name to refer to this menu.
 
-**position** *(optional)* The position in the menu order this one should appear. Default is 100.
+**position:** *(int)* *(optional)* The position in the menu order this one should appear. Default is 100.
 
-See [https://developer.wordpress.org/reference/functions/add_submenu_page/](https://developer.wordpress.org/reference/functions/add_submenu_page/) and [https://developer.wordpress.org/reference/functions/add_menu_page/](https://developer.wordpress.org/reference/functions/add_menu_page/) for page parameters.
+*(See documentation of [`add_submenu_page()`](https://developer.wordpress.org/reference/functions/add_submenu_page/) and [`add_menu_page()`](https://developer.wordpress.org/reference/functions/add_menu_page/) for more detail of above parameters)*
 
-For defining fields, please see file `puppyfw/demo/demo.php`. You can also include that file to view the demo.
+**option_name:** *(string)* *(optional)* Default this parameter is empty, each option will be saved into separate rows in `wp_options` table. If you specify a value, all options will be saved into a row in `wp_options` with given option name.
+
+**fields:** *(array)* *(required)* List fields. See [Defining fields](#) page or file `puppyfw/demo/demo.php` for more information.
+
+## Retrieve option value
+
+PuppyFW doesn't have any functions to get option value. But depending on the value of `option_name`, you can use one of the following two functions:
+
+**If option_name is empty:**
+
+```php
+/**
+ * Gets option value.
+ *
+ * @param  string $name    Option ID.
+ * @param  mixed  $default Default value.
+ * @return mixed
+ */
+function prefix_option( $name, $default = null ) {
+	$value = get_option( $name, $default );
+
+	$value = apply_filters( 'prefix_option_' . $name, $value );
+	$value = apply_filters( 'prefix_option', $value, $name );
+
+	return $value;
+}
+```
+
+**If option_name is not empty:**
+
+```php
+/**
+ * Gets option value.
+ *
+ * @param  string $name    Option ID.
+ * @param  mixed  $default Default value.
+ * @return mixed
+ */
+function prefix_option( $name, $default = null ) {
+	$options = get_option( 'option_name', array() );
+
+	$value = isset( $options[ $name ] ) ? $options[ $name ] : $default;
+
+	$value = apply_filters( 'prefix_option_' . $name, $value );
+	$value = apply_filters( 'prefix_option', $value, $name );
+
+	return $value;
+}
+```
