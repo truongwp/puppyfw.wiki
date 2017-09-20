@@ -329,8 +329,146 @@ array(
 ),
 ```
 
+**Note:** This field does not affect how the data is stored. Each field in tab is like field outside tab.
+
+```php
+prefix_option( 'tab' ); // Return null
+prefix_option( 'textarea_1' ); // Return value of textarea 1.
+prefix_option( 'textarea_2' ); // Return value of textarea 2.
+```
+
 ### group
+Combine the related fields into one group.
+
+**Attributes:**
+
+`fields`: Array of child fields. This array is same as fields definition array.
+
+```php
+array(
+	'id'     => 'group',
+	'title'  => 'Group field',
+	'type'   => 'group',
+	'fields' => array(
+		array(
+			'id'    => 'name',
+			'title' => 'Name',
+			'type'  => 'text',
+		),
+		array(
+			'id'    => 'email',
+			'title' => 'Email',
+			'type'  => 'text',
+		),
+	),
+)
+```
+
+**Note:** Unlike tab, group field stores data as an array with key is child field ID and value is child field value. So that, the ID of child field can be same as a field outside group.
+
+```php
+prefix_option( 'group' ); // Return array( 'name' => name value, 'email' => email value )
+prefix_option( 'name' ); // Return null or value of a field outside group which has id is `name`
+```
+
+Group can be a child of other group, this is called nested group.
+
+```php
+array(
+	'id'     => 'group',
+	'title'  => 'Group',
+	'type'   => 'group',
+	'fields' => array(
+		array(
+			'id'    => 'name',
+			'title' => 'Name',
+			'type'  => 'text',
+		),
+		array(
+			'id'    => 'email',
+			'title' => 'Email',
+			'type'  => 'text',
+		),
+		array(
+			'id'    => 'nested_group',
+			'title' => 'Nested group',
+			'type'  => 'group',
+			'fields' => array(
+				array(
+					'id'        => 'test_editor',
+					'title'     => 'Nested Editor',
+					'type'      => 'editor',
+					'tinymce'   => true,
+					'quicktags' => true,
+				),
+			),
+		),
+	),
+)
+```
 
 ### repeatable
+Every fields in PuppyFW can be repeatable in some steps:
 
-*[Working in process]*
+```php
+// This is a text field.
+array(
+	'id'    => 'text',
+	'title' => 'Normal text',
+	'type'  => 'text',
+)
+
+// Add an attribute named `repeat_field_type` with value is type of field.
+array(
+	'id'    => 'text',
+	'title' => 'Normal text',
+	'type'  => 'text',
+	'repeat_field_type' => 'text', // Added
+)
+
+// Change type attribute to repeatable. now the text field can be repeatable.
+array(
+	'id'    => 'text',
+	'title' => 'Normal text',
+	'type'  => 'repeatable', // Changed.
+	'repeat_field_type' => 'text',
+)
+```
+
+Repeatable works with both group and nested group.
+```php
+array(
+	'id'                => 'repeatable_group',
+	'title'             => 'Repeatable group',
+	'type'              => 'repeatable',
+	'repeat_field_type' => 'group',
+	'fields'            => array(
+		array(
+			'id'    => 'name',
+			'title' => 'Name',
+			'type'  => 'text',
+		),
+		array(
+			'id'    => 'email',
+			'title' => 'Email',
+			'type'  => 'text',
+		),
+		array(
+			'id'                => 'repeatable_nested_group',
+			'title'             => 'Repeatable nested group',
+			'type'              => 'repeatable',
+			'repeat_field_type' => 'group',
+			'fields'            => array(
+				array(
+					'id'                => 'repeatable_editor',
+					'title'             => 'Repeatable editor',
+					'type'              => 'repeatable',
+					'repeat_field_type' => 'editor',
+					'tinymce'           => true,
+					'quicktags'         => true,
+				),
+			),
+		),
+	),
+)
+```
