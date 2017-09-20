@@ -4,13 +4,13 @@ The quick way to get started is look at `demo/demo.php` file or read below tutor
 
 1. [Installation](https://github.com/truongwp/puppyfw/wiki/Installation)
 
-2. [Getting start](https://github.com/truongwp/puppyfw/wiki/Getting-started)
+2. [Getting started](https://github.com/truongwp/puppyfw/wiki/Getting-started)
 
 3. [Defining fields](https://github.com/truongwp/puppyfw/wiki/Defining-fields)
 
 4. [Field dependencies](https://github.com/truongwp/puppyfw/wiki/Field-dependencies)
 
-5. [Creating new field](https://github.com/truongwp/puppyfw/wiki/Creating-new-field)
+5. [Creating new field type](https://github.com/truongwp/puppyfw/wiki/Creating-new-field-type)
 
 **Contributors:** [truongwp](https://truongwp.com/)
 
