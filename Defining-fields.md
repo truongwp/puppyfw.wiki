@@ -24,15 +24,15 @@ Each field in PuppyFW is an array of its own attributes.
 - [checkbox](#checkbox)
 - [checkbox_list](#checkbox_list)
 - [radio](#radio)
-- [select]((#select)
-- textarea
-- image
-- images
-- map
-- editor
+- [select](#select)
+- [textarea](#textarea)
+- [image](#image)
+- [images](#images)
+- [map](#map)
+- [editor](#editor)
 - [tab](#tab)
-- group
-- repeatable
+- [group](#group)
+- [repeatable](#repeatable)
 
 ### Text fields
 
@@ -89,6 +89,10 @@ List of checkbox inputs, allow choosing multiple value.
 - `attrs`: will not affect this field.
 - `default`: accepts array of options value.
 - `inline`: accepts boolean value. Default is `false`, checkbox inputs will be display in each line. If `true`, checkbox inputs will be display in a line.
+- `data_source`: default is empty. If this attribute is specific, options will be list of posts, terms or taxonomies. Accepts `post`, `term`, `taxonomy`.
+- `post_type`: use if `data_source` is set to `post`.
+- `taxonomy`: use if `data_source` is set to `term`.
+- `none_option`: the displayed text for empty option if use `data_source`. Default is empty.
 
 ```php
 array(
@@ -103,6 +107,14 @@ array(
 		3 => 'Option 3',
 		4 => 'Option 4',
 	),
+),
+array(
+	'id'          => 'pages_checkbox_list',
+	'title'       => 'Pages checkbox',
+	'type'        => 'checkbox_list',
+	'data_source' => 'post',
+	'post_type'   => 'page',
+	'none_option' => 'Choose pages',
 )
 ```
 
@@ -124,12 +136,12 @@ array(
 ```
 
 ### select
-A select element.
 
 **Attributes:**
 
 - `multiple`: accepts boolean value. Default is false. If true, this field allows choosing multiple value.
 - `default`: accepts a single value if `multiple` is `false`, an array of value if `multiple` is true.
+- `data_source`, `post_type`, `taxonomy`, `none_option` are same as `checkbox_list` field.
 
 ```php
 array(
@@ -159,6 +171,166 @@ array(
 ),
 ```
 
+### textarea
+Supports common attributes.
 
+```php
+array(
+	'id'      => 'textarea',
+	'title'   => 'Textarea field',
+	'default' => "Default value\nSupport multiline",
+	'type'    => 'textarea',
+)
+```
+
+### image
+Use WordPress media upload. Allow adding a single image.
+
+**Attributes:**
+
+- `attrs`: will not affect this field.
+- `default`: accepts URL of image.
+
+```php
+array(
+	'id'    => 'image',
+	'title' => 'Image field',
+	'type'  => 'image',
+	'default' => array(
+		'url' => 'https://assets.merriam-webster.com/mw/images/article/art-wap-article-main/puppy-3143-7cfb4d6a42dfc7d9d1ae7e23126279e8@1x.jpg',
+	),
+)
+```
+
+This field stores both image ID and image URL with below structure:
+```php
+array(
+	'id'  => IMAGE_ID,
+	'url' => IMAGE URL,
+)
+```
+
+### images
+Use WordPress media upload. Allow adding multiple images with sortable feature.
+
+**Attributes:**
+
+- `attrs`: will not affect this field.
+- `default`: isn't supported in this field.
+
+```php
+array(
+	'id'    => 'images',
+	'title' => 'Images field',
+	'type'  => 'images',
+)
+```
+
+**Data structure:**
+```php
+array(
+	array(
+		'id'  => IMAGE_ID,
+		'url' => IMAGE URL,
+	),
+	array(
+		'id'  => IMAGE_ID,
+		'url' => IMAGE URL,
+	),
+	array(
+		'id'  => IMAGE_ID,
+		'url' => IMAGE URL,
+	),
+)
+```
+
+### map
+A google map with an address search input.
+
+**Attributes:**
+
+- `attrs`: will not affect this field.
+- `default`: accepts an array contains `lat`, `lng` and `formatted_address` (like data structure).
+
+```php
+array(
+	'id'    => 'map',
+	'title' => 'Map field',
+	'type'  => 'map',
+)
+```
+
+**Data structure:**
+```php
+array(
+	'lat' => Latitude,
+	'lng' => Longitude,
+	'formatted_address' => Formatted address name,
+)
+```
+
+### editor
+WordPress editor.
+
+**Attributes:**
+
+- `tinymce`: enable Visual tab. Accepts boolean value. Default is false.
+- `quicktag`: enable Text tab. Accepts boolean value. Default is true.
+
+```php
+array(
+	'id'      => 'editor',
+	'title'   => 'Editor',
+	'type'    => 'editor',
+	'tinymce' => true,
+)
+```
+
+**Note:** Require at least `tinymce` or `quicktag` is true.
+
+### tab
+In PuppyFW, tab is treated as a field which contains another fields (of course, the tab fields as well).
+
+**Attributes:**
+
+- `title`: is unnecessary.
+- `tabs`: Array of tabs with key is tab ID and value is tab title.
+- `fields`: Array of child fields. This array is same as fields definition array, except each fields has an attribute named `tab` to determine the tab which it belongs to.
+
+```php
+array(
+	'id'     => 'tab',
+	'type'   => 'tab',
+	'tabs'   => array(
+		'tab-1' => 'Tab 1',
+		'tab-2' => 'Tab 2',
+		'tab-3' => 'Tab 3',
+	),
+	'fields' => array(
+		array(
+			'id'    => 'textarea_1',
+			'title' => 'Textarea 1',
+			'type'  => 'textarea',
+			'tab'   => 'tab-1',
+		),
+		array(
+			'id'    => 'textarea_2',
+			'title' => 'Textarea 2',
+			'type'  => 'textarea',
+			'tab'   => 'tab-2',
+		),
+		array(
+			'id'    => 'textarea_3',
+			'title' => 'Textarea 3',
+			'type'  => 'textarea',
+			'tab'   => 'tab-3',
+		),
+	),
+),
+```
+
+### group
+
+### repeatable
 
 *[Working in process]*
