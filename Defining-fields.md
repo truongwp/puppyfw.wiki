@@ -31,6 +31,7 @@ Each field in PuppyFW is an array of its own attributes.
 - [map](#map)
 - [editor](#editor)
 - [html](#html)
+- [colorpicker](#colorpicker)
 - [tab](#tab)
 - [group](#group)
 - [repeatable](#repeatable)
@@ -302,6 +303,23 @@ array(
 	'type'    => 'html',
 	'content' => '<h2>This is HTML content</h2>',
 ),
+```
+
+### colorpicker
+WordPress colorpicker input.
+
+**Attributes:**
+
+- `alpha`: Support rgba() color or not. Accepts boolean value.
+
+```php
+array(
+	'id'      => 'color',
+	'title'   => 'Colorpicker field',
+	'type'    => 'colorpicker',
+	'alpha'   => true, // Support rgba value.
+	'default' => '#c40000',
+)
 ```
 
 ### tab
