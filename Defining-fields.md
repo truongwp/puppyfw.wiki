@@ -30,6 +30,7 @@ Each field in PuppyFW is an array of its own attributes.
 - [images](#images)
 - [map](#map)
 - [editor](#editor)
+- [html](#html)
 - [tab](#tab)
 - [group](#group)
 - [repeatable](#repeatable)
@@ -287,6 +288,21 @@ array(
 ```
 
 **Note:** Require at least `tinymce` or `quicktag` is true.
+
+### html
+This field allows displaying custom HTML.
+
+**Attributes:**
+
+- `id`, `title` are unnecessary.
+- `content`: the HTML content want to display.
+
+```php
+array(
+	'type'    => 'html',
+	'content' => '<h2>This is HTML content</h2>',
+),
+```
 
 ### tab
 In PuppyFW, tab is treated as a field which contains another fields (of course, the tab fields as well).
