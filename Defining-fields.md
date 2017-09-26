@@ -10,6 +10,7 @@ Each field in PuppyFW is an array of its own attributes.
 | desc       | Field description |
 | default    | Default value |
 | options    | List of choices. Use for fields `checkbox_list`, `radio`, `select` |
+| js_options | Options some fields use third-party js library. Eg: `datepicker`, etc. |
 | attrs      | Custom HTML attributes for the `input` element of field (some fields don't support this) |
 | tab        | Tab id which this field is belonged to. See [tab](#tab) field |
 | dependency | Field dependencies definition. See [Field dependencies](#) for more detail |
@@ -32,6 +33,7 @@ Each field in PuppyFW is an array of its own attributes.
 - [editor](#editor)
 - [html](#html)
 - [colorpicker](#colorpicker)
+- [datepicker](#datepicker)
 - [tab](#tab)
 - [group](#group)
 - [repeatable](#repeatable)
@@ -321,6 +323,30 @@ array(
 	'default' => '#c40000',
 )
 ```
+
+### datepicker
+An datepicker input uses jQuery UI Datepicker.
+
+***Attributes:**
+
+- `js_options`: See [here](http://api.jqueryui.com/datepicker/) for full list of options. Options as function will not work.
+
+```php
+array(
+	'id'         => 'date',
+	'title'      => 'Datepicker field',
+	'type'       => 'datepicker',
+	'js_options' => array(
+		'minDate'    => '13/10/2017',
+		'dateFormat' => 'dd/mm/yy',
+	),
+),
+```
+
+**Note:**
+
+- Default date format is `yy-mm-dd`.
+- The format of value is always `yy-mm-dd`.
 
 ### tab
 In PuppyFW, tab is treated as a field which contains another fields (of course, the tab fields as well).
