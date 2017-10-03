@@ -56,46 +56,18 @@ The above code registers an options page with a text field and a textarea field.
 
 ## Retrieve option value
 
-PuppyFW doesn't have any functions to get option value. But depending on the value of `option_name`, you can use one of the following two functions:
-
-**If option_name is empty:**
+Since version 0.2.0, PuppyFW has build-it API to get option value:
 
 ```php
 /**
- * Gets option value.
+ * Gets option api.
+ * This method automatically get default value if value is not set.
  *
- * @param  string $name    Option ID.
- * @param  mixed  $default Default value.
+ * @since 0.2.0
+ *
+ * @param  string $page_slug Option page slug.
+ * @param  string $option_id Option ID.
  * @return mixed
  */
-function prefix_option( $name, $default = null ) {
-	$value = get_option( $name, $default );
-
-	$value = apply_filters( 'prefix_option_' . $name, $value );
-	$value = apply_filters( 'prefix_option', $value, $name );
-
-	return $value;
-}
-```
-
-**If option_name is not empty:**
-
-```php
-/**
- * Gets option value.
- *
- * @param  string $name    Option ID.
- * @param  mixed  $default Default value.
- * @return mixed
- */
-function prefix_option( $name, $default = null ) {
-	$options = get_option( 'option_name', array() );
-
-	$value = isset( $options[ $name ] ) ? $options[ $name ] : $default;
-
-	$value = apply_filters( 'prefix_option_' . $name, $value );
-	$value = apply_filters( 'prefix_option', $value, $name );
-
-	return $value;
-}
+function puppyfw_get_option( $page_slug, $option_id );
 ```
